@@ -1,0 +1,1411 @@
+@layer theme, base, components, utilities;
+
+@import "tailwindcss";
+
+/* Aeonik Font Family - Handled by Next.js localFont */
+
+@custom-variant dark (&:is(.dark *));
+
+/* Apply Aeonik font globally */
+body {
+    font-family: "Aeonik TRIAL", var(--font-aeonik), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+@theme inline {
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+
+    /* Sidebar Colors */
+    --color-sidebar-bg: var(--sidebar-bg);
+    --color-sidebar-text: var(--sidebar-text);
+    --color-sidebar-highlight-text: var(--sidebar-highlight-text);
+    --color-sidebar-highlight: var(--sidebar-highlight);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-search-background: var(--search-background);
+    --color-search-shortcut-bg: var(--search-shortcut-bg);
+    --color-search-border: var(--search-border);
+    --color-search-shortcut-text: var(--search-shortcut-text);
+    --color-search-shortcut-border: var(--search-shortcut-border);
+
+    /* billing toggle styles */
+    --color-bg-billing-toggle: var(--color-bg-billing-toggle);
+    --color-border-billing-toggle: var(--color-border-billing-toggle);
+
+    /* Primary Brand Colors */
+    --color-primary: var(--primary);
+    --color-primary-light: var(--primary-light);
+    --color-primary-dark: var(--primary-dark);
+
+    /* Background Colors */
+    --color-background-primary: var(--background-primary);
+    --color-background-secondary: var(--background-secondary);
+    --color-background-tertiary: var(--background-tertiary);
+    --color-background-light: var(--background-light);
+    --color-background-page: var(--background-page);
+    --color-background-dropdown: var(--background-dropdown);
+    --color-background-status-dropdown: var(--background-status-dropdown);
+    --color-background-marketplace-dropdown: var(--background-marketplace-dropdown);
+    --color-background-icon-button: var(--background-icon-button);
+    --color-background-badge: var(--background-badge);
+    --color-background-toggle-track: var(--background-toggle-track);
+    --color-background-toggle-thumb: var(--background-toggle-thumb);
+    --color-background-table: var(--background-table);
+    --color-background-table-top-icon: var(--background-table-top-icon);
+    --color-background-table-top-icon-container: var(--background-table-top-icon-container);
+    --color-background-table-checkbox: var(--background-table-checkbox);
+    --color-background-status: var(--background-status);
+    --color-background-transaction-type: var(--background-transaction-type);
+    --color-background-action-button: var(--background-action-button);
+    --color-background-marketplace-button: var(--background-marketplace-button);
+    --color-background-modal: var(--background-modal);
+    --color-background-modal-input: var(--background-modal-input);
+    --color-background-modal-upload: var(--background-modal-upload);
+    --color-background-time-filter: var(--background-time-filter);
+    --color-background-info-card-icon: var(--background-info-card-icon);
+
+    /* Surface Colors */
+    --color-surface: var(--surface);
+    --color-surface-light: var(--surface-light);
+    --color-surface-lighter: var(--surface-lighter);
+    --color-surface-alpha-6: var(--surface-alpha-6);
+    --color-surface-alpha-5: var(--surface-alpha-5);
+    --color-surface-alpha-4: var(--surface-alpha-4);
+
+    /* Border Colors */
+    --color-border: var(--border);
+    --color-border-light: var(--border-light);
+    --color-border-lighter: var(--border-lighter);
+    --color-border-dark: var(--border-dark);
+    --color-border-page: var(--border-page);
+    --color-border-card: var(--border-card);
+    --color-border-dropdown: var(--border-dropdown);
+    --color-border-status-dropdown: var(--border-status-dropdown);
+    --color-border-marketplace-dropdown: var(--border-marketplace-dropdown);
+    --color-border-table: var(--border-table);
+    --color-border-table-checkbox: var(--border-table-checkbox);
+    --color-border-table-productImage: var(--border-table-productImage);
+    --color-border-status: var(--border-status);
+    --color-border-toggle-track: var(--border-toggle-track);
+    --color-border-toggle-thumb: var(--border-toggle-thumb);
+    --color-border-table-row: var(--border-table-row);
+    --color-border-transaction-type: var(--border-transaction-type);
+    --color-border-modal: var(--border-modal);
+    --color-border-modal-input: var(--border-modal-input);
+    --color-border-modal-primary-button: var(--border-modal-primary-button);
+    --color-border-alpha-26: var(--border-alpha-26);
+    --color-border-alpha-12: var(--border-alpha-12);
+    --color-border-alpha-10: var(--border-alpha-10);
+    --color-border-alpha-8: var(--border-alpha-8);
+    --color-border-primary: var(--border-primary);
+    --color-border-primary-dark: var(--border-primary-dark);
+    --color-border-info-card-icon: var(--border-info-card-icon);
+
+    /* Text Colors */
+    --color-text-primary: var(--text-primary);
+    --color-text-secondary: var(--text-secondary);
+    --color-text-tertiary: var(--text-tertiary);
+    --color-text-lightGrey: var(--text-lightGrey);
+    --color-text-quaternary: var(--text-quaternary);
+    --color-text-dark: var(--text-dark);
+    --color-text-table-orderId: var(--text-table-orderId);
+    --color-text-inTransit: var(--text-inTransit);
+    --color-text-awaiting: var(--text-awaiting);
+    --color-text-awaiting-transaction: var(--text-awaiting-transaction);
+    --color-text-completed: var(--text-completed);
+    --color-text-canceled: var(--text-canceled);
+    --color-text-resolved-transaction: var(--text-resolved-transaction);
+    --color-text-archived-transaction: var(--text-archived-transaction);
+    --color-text-expense-type: var(--text-expense-type);
+    --color-text-success: var(--text-success);
+    --color-text-error: var(--text-error);
+    --color-text-profit-positive: var(--text-profit-positive);
+    --color-text-profit-negative: var(--text-profit-negative);
+    --color-text-disabled300: var(--text-disabled300);
+    --color-text-status-unlisted: var(--text-status-unlisted);
+    --color-text-chevron-marketplace: var(--text-chevron-marketplace);
+    --color-text-action-menu-icon: var(--text-action-menu-icon);
+    --color-text-awaiting-icon-dropdown: var(--text-awaiting-icon-dropdown);
+    --color-text-resolved-icon-dropdown: var(--text-resolved-icon-dropdown);
+    --color-text-archived-icon-dropdown: var(--text-archived-icon-dropdown);
+    --color-text-delete-icon-dropdown: var(--text-delete-icon-dropdown);
+    --color-text-secondary-dashborad: var(--text-secondary-dashborad);
+    /* modal text */
+    --color-text-modal-header-description: var(--text-modal-header-description);
+    --color-icon-gray: var(--icon-gray);
+
+    --color-text-disabled300: var(--text-disabled300);
+
+    /* Gradient Colors */
+    --color-gradient-primary-from: var(--gradient-primary-from);
+    --color-gradient-primary-to: var(--gradient-primary-to);
+    --color-gradient-surface-from: var(--gradient-surface-from);
+    --color-gradient-surface-to: var(--gradient-surface-to);
+    --color-gradient-glass-from: var(--gradient-glass-from);
+    --color-gradient-glass-to: var(--gradient-glass-to);
+
+    /* Shadow Colors */
+    --color-shadow-card: var(--shadow-card);
+    --color-shadow-strong: var(--shadow-strong);
+    --color-shadow-inset: var(--shadow-inset);
+    --color-shadow-infoCard: var(--shadow-infoCard);
+    --color-shadow-table: var(--shadow-table);
+    --color-shadow-table-top-icon: var(--shadow-table-top-icon);
+    --color-shadow-modal-primary-button: var(--shadow-modal-primary-button);
+    --shadow-shadow-time-filter: var(--shadow-time-filter);
+    --color-shadow-status-dropdown: var(--shadow-status-dropdown);
+    --color-shadow-marketplace-dropdown: var(--shadow-marketplace-dropdown);
+
+    /* Legacy Colors */
+    --color-primaryBg: var(--primaryBg);
+    --color-secondary: var(--secondary);
+    --color-moderateGrey: var(--moderateGrey);
+    --color-lightGrey: var(--lightGrey);
+    --color-soft400: var(--soft400);
+    --color-bg-secondary: var(--bg-secondary);
+    --color-text-primary1: var(--text-primary);
+
+    /* Search Modal Colors - Used in /src/components/ui/search/ */
+    --color-search-modal-bg: var(--search-modal-bg);
+    --color-search-modal-border: var(--search-modal-border);
+    --color-search-modal-border-header: var(--search-modal-border-header);
+    --color-search-modal-scrollbar: var(--search-modal-scrollbar);
+    --color-search-modal-text-primary: var(--search-modal-text-primary);
+    --color-search-modal-text-secondary: var(--search-modal-text-secondary);
+    --color-search-modal-tab-border: var(--search-modal-tab-border);
+    --color-search-modal-hover: var(--search-modal-hover);
+    --color-search-item-icon-bg: var(--search-item-icon-bg);
+    --color-search-item-icon-border-from: var(--search-item-icon-border-from);
+    --color-search-item-icon-border-to: var(--search-item-icon-border-to);
+    --color-search-item-icon-shadow-1: var(--search-item-icon-shadow-1);
+    --color-search-item-icon-shadow-2: var(--search-item-icon-shadow-2);
+    --color-search-item-icon-color: var(--search-item-icon-color);
+    --color-modal-backdrop: var(--modal-backdrop);
+
+    /* InfoCard specific colors */
+    --color-bg-time-filter: var(--background-time-filter);
+    --color-bg-info-card-icon: var(--background-info-card-icon);
+    --color-border-info-card-icon: var(--border-info-card-icon);
+
+    /* Notification Panel Colors */
+    --color-notif-panel: var(--notif-panel);
+    --color-notif-border: var(--notif-border);
+    --color-notif-title: var(--notif-title);
+    --color-notif-mark-all: var(--notif-mark-all);
+
+    /* Notification Card Colors */
+    --color-notif-card-bg: var(--notif-card-bg);
+    --color-notif-time: var(--notif-time);
+    --color-notif-unread-dot: var(--notif-unread-dot);
+    --color-notif-message-bg: var(--notif-message-bg);
+    --color-notif-message-text: var(--notif-message-text);
+    --color-bg-notif-count: var(--notif-count-bg);
+    --color-text-notif-count: var(--notif-count-text);
+    --color-text-notif-day: var(--notif-day);
+
+    /* Box Shadow Definitions */
+    --shadow-status-dropdown: 0px 28.79px 34.36px -15.52px #00000066, 0px 1.11px 2.22px 0px #5258660F, 0px 0px 15.52px -9.97px #00000026 inset;
+    --shadow-marketplace-dropdown: 0px 28.79px 34.36px -15.52px #00000066, 0px 1.11px 2.22px 0px #5258660F, 0px 0px 15.52px -9.97px #00000026 inset;
+
+    --color-growth-pill: var(--bg-growth-pill);
+    --color-border-growth-pill: var(--border-growth-pill);
+    /* sales performance graph */
+    --color-text-secondary-performance: var(--text-secondary-performance);
+    --color-bg-performance-card: var(--color-sales-performance-card-bg);
+    --color-border-performance-card: var(--color-sales-performance-card-border);
+    --color-shadow-performance-card: var(--color-sales-performance-card-shadow);
+    --color-border-marketplace-activity-card: var(--color-marketplace-activity-card-border);
+
+    --color-bg-gradient-goals-tab: var(--background-gradient-goals-tab);
+    /* icon button styles */
+    --shadow-icon-button: var(--icon-button-shadow);
+
+    /* activity heatmap styles */
+    --color-bg-heatmap-details-card: var(--bg-heatmap-details-card);
+    --color-border-heatmap-details-card: var(--border-heatmap-details-card);
+    --color-shadow-heatmap-details-card: var(--shadow-heatmap-details-card);
+    --color-text-heatmap-date: var(--text-heatmap-date);
+
+    /* heatmap colors */
+    --color-bg-heatmap-none: var(--color-heatmap-none);
+    --color-bg-heatmap-low: var(--color-heatmap-low);
+    --color-bg-heatmap-medium: var(--color-heatmap-medium);
+    --color-bg-heatmap-high: var(--color-heatmap-high);
+    --color-bg-heatmap-very-high: var(--color-heatmap-very-high);
+
+    /* ellipse styles */
+    --color-shadow-ellipse: var(--ellipse-shadow);
+
+    /* table styles */
+    --color-bg-table-header-icon-button: var(--table-header-icon-button-bg);
+    --shadow-table-header-icon-button: var(--table-header-icon-button-shadow);
+
+    /* chat modal styles */
+    --color-bg-chat-bubble-sender: var(--chat-bubble-sender-bg);
+    --color-bg-chat-bubble-receiver: var(--chat-bubble-receiver-bg);
+
+    /* segmented button group styles */
+    --color-bg-segmented-button-group: var(--segmented-button-group-bg);
+
+    /* chat modal styles */
+    --color-bg-chat-modal: var(--chat-modal-bg);
+    --color-shadow-chat-modal: var(--chat-modal-shadow);
+}
+
+:root {
+    --radius: 0.625rem;
+    --spacing: 4px;
+
+    /* Base Colors - Reusable */
+    --icon-gray: #868C98;
+    /* Used for icons, secondary text, placeholders across the app */
+    --text-muted: #9CA3AF;
+    /* Used for muted text, search placeholders, disabled states */
+
+    /* Sidebar Colors (Light Mode) */
+    --sidebar-bg: #f9fafb;
+    --sidebar-text: #6b7280;
+    --sidebar-highlight-text: #111827;
+    --sidebar-highlight: #ffffff;
+    --sidebar-border: #e5e7eb;
+    --search-background: #ffffff;
+    --search-text: var(--text-muted);
+    --search-shortcut-bg: #f3f4f6;
+    --search-border: #e5e7eb;
+    --border-primary: #e2e4e9;
+    --bg-secondary: #fff;
+    --text-secondary: #FFFFFF99;
+    --text-primary: #000;
+
+    --text-secondary-dashborad: #868c98;
+
+    /* billing toggle styles */
+    --color-bg-billing-toggle: #FFFFFF0D;
+    --color-border-billing-toggle: #FFFFFF0F;
+
+    /* Dropdown Colors - Light Mode */
+    --background-status-dropdown: #FFFFFF;
+    --background-marketplace-dropdown: #FFFFFF;
+    --border-status-dropdown: #E5E7EB;
+    --border-marketplace-dropdown: #E5E7EB;
+    --shadow-status-dropdown: 0px 4px 6px -1px rgba(0, 0, 0, 0.1), 0px 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-marketplace-dropdown: 0px 4px 6px -1px rgba(0, 0, 0, 0.1), 0px 2px 4px -1px rgba(0, 0, 0, 0.06);
+
+    /* InfoCard specific colors */
+    --background-time-filter: rgba(255, 255, 255, 0.08);
+    --background-info-card-icon: linear-gradient(180deg, rgba(245, 252, 255, 0) 0%, rgba(245, 252, 255, 0.12) 100%);
+    --border-info-card-icon: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.1) 100%);
+
+    /* Search Modal Colors - Light Mode */
+    /* SearchModal.tsx - Main modal container */
+    --search-modal-bg: #FFFFFF;
+    --search-modal-border: #E5E7EB;
+    --search-modal-border-header: #E2E4E9;
+    --search-modal-scrollbar: #D9D9D9;
+
+    /* Text colors */
+    --search-modal-text-primary: #0A0D14;
+    /* Primary text (like text-primary in light) */
+    --search-modal-text-secondary: var(--icon-gray);
+    /* Icons, placeholders, subtitles */
+
+    /* Tab active border */
+    --search-modal-tab-border: #375DFB;
+
+    /* Hover state */
+    --search-modal-hover: rgba(0, 0, 0, 0.05);
+
+    /* Item Icon Container - Light Mode */
+    --search-item-icon-bg: #F6F8FA;
+    --search-item-icon-border-from: rgba(116, 171, 254, 0);
+    --search-item-icon-border-to: #74ABFE;
+    --search-item-icon-shadow-1: #74ABFE3D;
+    --search-item-icon-shadow-2: #74ABFE66;
+    --search-item-icon-color: #74ABFE;
+
+    /* Modal Backdrop - Light Mode */
+    --modal-backdrop: #0a0d148b;
+
+    /* Text Colors - Light Mode (Different from Dark Mode) */
+    --text-tertiary: #FFFFFF66;
+    --text-lightGrey: #8F8F8F;
+    --text-quaternary: #9CA3AF66;
+    --text-dark: #161E29;
+    --text-table-orderId: #8F8F8F;
+    --text-inTransit: #E0A714;
+    --text-awaiting: #375DFB;
+    --text-awaiting-transaction: #E0A714;
+    --text-completed: #2EA674;
+    --text-canceled: #DF1C41;
+    --text-resolved-transaction: #2EA674;
+    --text-archived-transaction: #375DFB;
+    --text-expense-type: #375DFB;
+    --text-success: #2EA674;
+    --text-error: #DF1C41;
+    --text-profit-positive: #2EA674;
+    --text-profit-negative: #EE5674;
+    --text-disabled300: #868C98;
+    --text-status-unlisted: #375DFB;
+    --text-chevron-marketplace: #ACB5BB;
+    --text-action-menu-icon: var(--text-muted);
+    --text-awaiting-icon-dropdown: #E0A714;
+    --text-resolved-icon-dropdown: #2EA674;
+    --text-archived-icon-dropdown: #375DFB;
+    --text-delete-icon-dropdown: #DF1C41;
+    /* modal text */
+    --text-modal-header-description: #868C98;
+    /* Status Badge - Light Mode */
+    /* Used in: StatusBadge.tsx */
+    /* In Transit */
+    --status-intransit-bg: #FDF3E2;
+    --status-intransit-border: #E0A71433;
+    --status-intransit-shadow: 0px 2px 4px 0px #FFFFFF inset, 0px -0.5px 4px 0px #E0A71480 inset;
+
+    /* Canceled */
+    --status-canceled-bg: #FBDCE2;
+    --status-canceled-border: #DF1C4133;
+    --status-canceled-shadow: 0px 2px 4px 0px #FFFFFF inset, 0px -0.5px 4px 0px #DF1C4180 inset;
+
+    /* Awaiting */
+    --status-awaiting-bg: #D6E2FB;
+    --status-awaiting-border: #375DFB33;
+    --status-awaiting-shadow: 0px 2px 4px 0px #FFFFFF inset, 0px -0.5px 4px 0px #375DFB80 inset;
+
+    /* Completed */
+    --status-completed-bg: #E2F7EF;
+    --status-completed-border: #2EA67430;
+    --status-completed-shadow: 0px 2px 4px 0px #FFFFFF inset, 0px -0.5px 4px 0px #2EA67480 inset;
+
+    /* Sold */
+    --status-sold-bg: #E2F7EF;
+    --status-sold-border: #2EA67430;
+    --status-sold-shadow: 0px 2px 4px 0px #FFFFFF inset, 0px -0.5px 4px 0px #2EA67480 inset;
+
+    /* Unlisted */
+    --status-unlisted-bg: #F8FAFB;
+    --status-unlisted-border: #D8DADF;
+
+    /* Listed */
+    --status-listed-bg: #D6E2FB;
+    --status-listed-border: #375DFB33;
+
+    /* Archived */
+    --status-archived-bg: #D6E2FB;
+    --status-archived-border: #375DFB33;
+    --status-archived-shadow: 0px 2px 4px 0px #FFFFFF inset, 0px -0.5px 4px 0px #375DFB80 inset;
+
+    /* Resolved */
+    --status-resolved-bg: #E2F7EF;
+    --status-resolved-border: #2EA67430;
+    --status-resolved-shadow: 0px 2px 4px 0px #FFFFFF inset, 0px -0.5px 4px 0px #2EA67480 inset;
+
+    /* One Time / Non Recurring */
+    --status-onetime-bg: #F8FAFB;
+    --status-onetime-border: #D8DADF;
+
+    /* Recurring (Monthly, Weekly, Bi-weekly) */
+    --status-recurring-bg: #D6E2FB;
+    --status-recurring-border: #375DFB33;
+
+    /* Delivered */
+    --status-delivered-bg: #E2F7EF;
+    --status-delivered-border: #2EA67430;
+    --status-delivered-shadow: 0px 2px 4px 0px #FFFFFF inset, 0px -0.5px 4px 0px #2EA67480 inset;
+
+    /* info card main icon */
+    --status-readyforshipping-bg: #D6E2FB;
+    --status-readyforshipping-border: #375DFB33;
+    --status-readyforshipping-shadow: 0px 2px 4px 0px #FFFFFF inset, 0px -0.5px 4px 0px #375DFB80 inset;
+    --color-big-icon-bg: linear-gradient(180deg, rgba(245, 252, 255, 0) 0%, rgba(245, 252, 255, 0.12) 100%);
+    --color-big-icon-border: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.1) 100%);
+    --color-big-icon-shadow-1: 0px 0px 0px 2.5px #0000004D;
+    --color-big-icon-shadow-2: 0px 4px 6px -5px #FFFFFFA8;
+    --color-big-icon-shadow-3: 0px 7px 6px -5px #000000A8;
+
+    /* Notifications – Card */
+    --notif-card-bg: linear-gradient(180deg, rgba(245, 252, 255, 0) 0%, rgba(245, 252, 255, 0.12) 100%);
+    --notif-card-border: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.10) 100%);
+    --notif-card-shadow-1: 0px 0px 0px 2.5px #0000004D;
+    --notif-card-shadow-2: 0px 4px 6px -5px #FFFFFFA8;
+    --notif-card-shadow-3: 0px 7px 6px -5px #000000A8;
+
+    /* Notifications – Header & Tabs */
+    --notif-title-color: var(--text-primary);
+    /* your primary text (#fff in dark) */
+    --notif-markall-color: #2D92C5;
+    /* “Mark all read” */
+    --notif-tabs-bg: #161618;
+    /* tabs container bg */
+
+    /* Active tab button */
+    --notif-tab-active-bg:
+        linear-gradient(0deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.09)),
+        linear-gradient(0deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.10) 330.26%);
+    --notif-tab-active-shadow-1: 0px 0px 0px 1px #FFFFFF26;
+    --notif-tab-active-shadow-2: 0px 4px 12px -5px #000000A8;
+
+    /* Sizes */
+    --notif-radius: 12px;
+    /* card & items */
+    --notif-tab-radius: 10px;
+    /* active tab */
+
+    /* blue dot for unread notifications */
+    --unread-notif: #2D92C5;
+    --notif-count-bg: #404654;
+    --notif-count-text: #CDD0D5;
+
+    /* sales performance graph */
+    --color-sales-performance-card-bg: #FFFFFF05;
+    --color-sales-performance-card-border: #E5E7EB1A;
+    --color-sales-performance-card-shadow: 0px 1px 2px 0px #071D2E0F;
+    --color-marketplace-activity-card-border: #E5E7EB1A;
+    --background-gradient-goals-tab: linear-gradient(0deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.05)), linear-gradient(0deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.2) 330.26%);
+
+    /* IconButton Shadows */
+    --shadow-icon-button: 0px 0px 0px 1.5px #0000003D, 0px 4px 12px -5px #000000A8;
+    --bg-heatmap-details-card: #00000070;
+    --border-heatmap-details-card: #FFFFFF24;
+    --shadow-heatmap-details-card: 0px 1px 0.5px 0.5px #FFFFFF52 inset, 0px 1px 1px 0px #071D2E0A, 0px 4px 8px 0px #071D2E0F;
+
+    /* heatmap colors */
+    --text-heatmap-date: #D1D5DBB2;
+    --color-heatmap-none: #1F2937;
+    --color-heatmap-low: #4D5662;
+    --color-heatmap-medium: #6D96AF;
+    --color-heatmap-high: #9FE0FF;
+    --color-heatmap-very-high: #85D8FF;
+
+    /* ellipse styles */
+    --ellipse-shadow: 0px 0px 0px 1px #071D2E17, 0px 2px 2px 0px #071D2E0F;
+
+    /* table styles */
+    --table-header-icon-button-bg: #F6F8FA14;
+    --table-header-icon-button-shadow: 0px 0px 0px 1.5px #0000003D, 0px 1px 1px 0px #00000066;
+
+    /* chat modal styles */
+    --chat-bubble-sender-bg: #E2E4E91A;
+    --chat-bubble-receiver-bg: #288FC44D;
+    --chat-receiver-border-color: #FFFFFF1A;
+
+    /* segmented button group styles */
+    --segmented-button-group-bg: #161618;
+
+    /* chat modal styles */
+    --chat-modal-bg: #28282A;
+    --chat-modal-shadow: 0px 0px 15.52px -9.97px #00000026 inset, 0px 28.79px 34.36px -15.52px #0000001A, 0px 1.11px 2.22px 0px #5258660F;
+}
+
+.dark {
+    /* Sidebar Colors (Dark Mode) */
+    --sidebar-bg: #161618;
+    --sidebar-text: #767676;
+    --sidebar-highlight-text: #ffffff;
+    --sidebar-highlight: rgba(255, 255, 255, 0.09);
+    --sidebar-border: rgba(255, 255, 255, 0.1);
+    --search-background: #ffffff0f;
+    --search-text: var(--text-muted);
+    --search-shortcut-bg: #f3f4f61a;
+    --search-border: #ffffff08;
+    --border-primary-dark: #4a4a4a;
+    --bg-secondary: #28282a;
+    --text-secondary: #FFFFFF99;
+    --text-primary: #fff;
+
+
+    /* billing toggle styles */
+    --color-bg-billing-toggle: #FFFFFF0D;
+    --color-border-billing-toggle: #FFFFFF0F;
+
+    /* Primary Brand Colors */
+    --primary: #8AD9FF;
+    --primary-light: #9FD6EF;
+    --primary-dark: #75C4E8;
+
+    /* Background Colors */
+    --background-primary: #050D19;
+    --background-secondary: #0A121F80;
+    /* Auth Layout - Right Side */
+    /* Used in: auth/layout.tsx */
+    --background-auth-right: #0A121F80;
+    --border-auth-right: 1px solid #FFFFFF0F;
+    --backdrop-blur-auth: blur(113px);
+    --shadow-auth-right: -10px 0px 44px 0px #0000001A;
+
+    /* Pricing Card Styles - Light Mode */
+    /* Used in: PricingCard.tsx */
+    --pricing-card-bg: linear-gradient(0deg, rgba(17, 19, 39, 0.22), rgba(17, 19, 39, 0.22)), linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 100%);
+    --pricing-card-border: 0.5px solid;
+    --pricing-card-border-image: linear-gradient(180.51deg, rgba(255, 255, 255, 0.2) 0.44%, rgba(255, 255, 255, 0) 113.33%), linear-gradient(0deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.09));
+    --pricing-card-shadow-1: 0px 5.21px 5.21px 0px #00000040;
+    --pricing-card-shadow-2: 0px -5.21px 18.24px 0px #FFFFFF1A inset;
+    --pricing-card-backdrop-blur: blur(57.31172180175781px);
+
+    /* Pricing Card Border Gradients - Light Mode */
+    --border-gradient-free: linear-gradient(180.51deg, rgba(255, 255, 255, 0.2) 0.44%, rgba(255, 255, 255, 0) 113.33%), linear-gradient(0deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.09));
+    --border-gradient-paid: linear-gradient(180.51deg, rgba(255, 255, 255, 0.2) 0.44%, rgba(255, 255, 255, 0) 113.33%), linear-gradient(0deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.09)), linear-gradient(337.93deg, rgba(79, 135, 232, 0) 77.18%, #4F87E8 91.84%);
+    --background-tertiary: #161618;
+    --background-light: #FFFFFF0D;
+    --background-page: #1B1B1D;
+    --background-dropdown: #28282A;
+    --background-status-dropdown: linear-gradient(0deg, #28282A, #28282A), linear-gradient(0deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.02));
+    --background-marketplace-dropdown: linear-gradient(0deg, #28282A, #28282A), linear-gradient(0deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.02));
+    --background-icon-button: #FFFFFF0D;
+    --background-badge: #B3B6BB38;
+    --background-toggle-track: #FFFFFF29;
+    --background-toggle-thumb: #FFFFFFB2;
+    --background-table: #FFFFFF05;
+    --background-table-top-icon: #F6F8FA14;
+    --background-table-top-icon-container: rgba(245, 252, 255, 0.12);
+    --background-table-checkbox: #FFFFFF1A;
+    --background-status: #FFFFFF0A;
+    --background-transaction-type: #F8FAFB1A;
+    --background-action-button: #FFFFFF1A;
+    --background-marketplace-button: #FFFFFF0D;
+    --background-modal: #28282A;
+    --background-modal-input: #0D122205;
+    --shadow-modal-input: 0px 0px 0px 1px #FFFFFF17, 0px 2px 2px 0px #071D2E0F;
+    --background-modal-upload: #FFFFFF03;
+    --background-time-filter: rgba(255, 255, 255, 0.08);
+    --background-info-card-icon: linear-gradient(180deg, rgba(245, 252, 255, 0) 0%, rgba(245, 252, 255, 0.12) 100%);
+    --border-info-card-icon: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.1) 100%);
+
+    /* Surface Colors */
+    --surface: #FFFFFF0F;
+    --surface-light: #FFFFFF0D;
+    --surface-lighter: #FFFFFF0A;
+    --surface-alpha-6: #FFFFFF0F;
+    --surface-alpha-5: #FFFFFF0D;
+    --surface-alpha-4: #FFFFFF0A;
+
+    /* Border Colors */
+    --border: #FFFFFF12;
+    --border-light: #FFFFFF0F;
+    --border-lighter: #FFFFFF1A;
+    --border-dark: #FFFFFF08;
+    --border-page: #FFFFFF0D;
+    --border-card: #E5EBF00D;
+    --border-dropdown: #20242C;
+    --border-status-dropdown: #FFFFFF0D;
+    --border-marketplace-dropdown: #FFFFFF0D;
+    --border-table: #E2E4E90D;
+    --border-table-checkbox: #D8DADF1A;
+    --border-table-productImage: #0000001A;
+    --border-status: #FFFFFF1A;
+    --border-info-card-icon: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.1) 100%);
+
+    /* Status Badge - Dark Mode */
+    /* Used in: StatusBadge.tsx */
+    --status-badge-bg: #FFFFFF0A;
+    --status-badge-border: #FFFFFF1A;
+    --border-toggle-track: #00000008;
+    --border-toggle-thumb: #FFFFFFB2;
+    --border-table-row: #FFFFFF05;
+    --border-transaction-type: #D8DADF1A;
+    --border-modal: #FFFFFF0D;
+    --border-modal-input: #FFFFFF17;
+    --border-modal-primary-button: #FFFFFF0F;
+    --border-alpha-26: #FFFFFF26;
+    --border-alpha-12: #FFFFFF12;
+    --border-alpha-10: #FFFFFF1A;
+    --border-alpha-8: #FFFFFF08;
+
+    /* Text Colors */
+    --text-tertiary: #FFFFFF66;
+    --text-lightGrey: #8F8F8F;
+    --text-quaternary: #9CA3AF66;
+    --text-dark: #161E29;
+    --text-table-orderId: #8F8F8F;
+    --text-inTransit: #F0BD38;
+    --text-awaiting: #96A9F9;
+    --text-awaiting-transaction: #F0BD38;
+    --text-completed: #35BB89;
+    --text-canceled: #F3748C;
+    --text-resolved-transaction: #35BB89;
+    --text-archived-transaction: #96A9F9;
+    --text-expense-type: #96A9F9;
+    --text-success: #53B9AB;
+    --text-error: #F65977;
+    --text-profit-positive: #2EA674;
+    --text-profit-negative: #EE5674;
+    --text-disabled300: #CDD0D5;
+    --text-status-unlisted: #96A9F9;
+    --text-chevron-marketplace: #ACB5BB;
+    --text-action-menu-icon: var(--text-muted);
+    --text-awaiting-icon-dropdown: #F2AE40;
+    --text-resolved-icon-dropdown: #2D9F75;
+    --text-archived-icon-dropdown: #375DFB;
+    --text-delete-icon-dropdown: #DF1C41;
+
+    /* Gradient Colors */
+    --gradient-primary-from: #9FD6EF;
+    --gradient-primary-to: #75C4E8;
+    --gradient-surface-from: rgba(255, 255, 255, 0.36);
+    --gradient-surface-to: rgba(255, 255, 255, 0.18);
+    --gradient-glass-from: rgba(255, 255, 255, 0.09);
+    --gradient-glass-to: rgba(255, 255, 255, 0);
+
+    /* Shadow Colors */
+    --shadow-card: rgba(0, 0, 0, 0.1);
+    --shadow-strong: rgba(0, 0, 0, 0.8);
+    --shadow-inset: rgba(255, 255, 255, 0.1);
+    --shadow-infoCard: 0px 1px 2px 0px #5258660F;
+    --shadow-table: 0px 1px 2px 0px #5258660F;
+    --shadow-table-top-icon: 0px 0px 0px 1.5px #0000003D, 0px 1px 1px 0px #00000066;
+    --shadow-modal-primary-button: 0px 4px 12px -5px rgba(0, 0, 0, 0.66);
+    --shadow-time-filter: 0px 0px 0px 1px rgba(255, 255, 255, 0.13), 0px 2px 2px 0px rgba(7, 29, 46, 0.06);
+    --shadow-status-dropdown: 0px 28.79px 34.36px -15.52px #00000066, 0px 1.11px 2.22px 0px #5258660F, 0px 0px 15.52px -9.97px #00000026 inset;
+    --shadow-marketplace-dropdown: 0px 28.79px 34.36px -15.52px #00000066, 0px 1.11px 2.22px 0px #5258660F, 0px 0px 15.52px -9.97px #00000026 inset;
+
+    /* Legacy Colors */
+    --primaryBg: #161618;
+    --secondary: #F59E0B;
+    --moderateGrey: #767676;
+    --lightGrey: #8F8F8F;
+    --soft400: var(--icon-gray);
+
+    /* Search Modal Colors - Dark Mode */
+    /* SearchModal.tsx - Main modal container */
+    --search-modal-bg: #28282A;
+    --search-modal-border: #FFFFFF0D;
+    --search-modal-border-header: #FFFFFF0D;
+    --search-modal-scrollbar: #D9D9D91A;
+
+    /* Text colors */
+    --search-modal-text-primary: #FFFFFF;
+    /* Primary text (like text-primary in dark) */
+    --search-modal-text-secondary: #868C98;
+    /* Icons, placeholders, subtitles */
+
+    /* Tab active border */
+    --search-modal-tab-border: #375DFB;
+
+    /* Hover state */
+    --search-modal-hover: #FFFFFF0A;
+
+    /* Item Icon Container - Dark Mode */
+    --search-item-icon-bg: #F6F8FA1A;
+    --search-item-icon-border-from: rgba(255, 255, 255, 0);
+    --search-item-icon-border-to: #FFFFFF;
+    --search-item-icon-shadow-1: #FFFFFF3D;
+    --search-item-icon-shadow-2: #00000066;
+    --search-item-icon-color: #FFFFFF;
+
+    /* Modal Backdrop - Dark Mode */
+    --modal-backdrop: #00000099;
+
+    /* Auth Layout - Right Side (Dark Mode) */
+    /* Used in: auth/layout.tsx */
+    --background-auth-right: #0A121F80;
+    --border-auth-right: 1px solid #FFFFFF0F;
+    --backdrop-blur-auth: blur(113px);
+    --shadow-auth-right: -10px 0px 44px 0px #0000001A;
+
+    /* Pricing Card Styles - Dark Mode */
+    /* Used in: PricingCard.tsx */
+    --pricing-card-bg: linear-gradient(0deg, rgba(17, 19, 39, 0.22), rgba(17, 19, 39, 0.22)), linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 100%);
+    --pricing-card-border: 0.5px solid;
+    --pricing-card-border-image: linear-gradient(180.51deg, rgba(255, 255, 255, 0.2) 0.44%, rgba(255, 255, 255, 0) 113.33%), linear-gradient(0deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.09));
+    --pricing-card-shadow-1: 0px 5.21px 5.21px 0px #00000040;
+    --pricing-card-shadow-2: 0px -5.21px 18.24px 0px #FFFFFF1A inset;
+    --pricing-card-backdrop-blur: blur(57.31172180175781px);
+
+    /* Pricing Card Border Gradients - Dark Mode */
+    --border-gradient-free: linear-gradient(180.51deg, rgba(255, 255, 255, 0.2) 0.44%, rgba(255, 255, 255, 0) 113.33%), linear-gradient(0deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.09));
+    --border-gradient-paid: linear-gradient(180.51deg, rgba(255, 255, 255, 0.2) 0.44%, rgba(255, 255, 255, 0) 113.33%), linear-gradient(0deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.09)), linear-gradient(337.93deg, rgba(79, 135, 232, 0) 77.18%, #4F87E8 91.84%);
+
+    --color-big-icon-bg: linear-gradient(180deg, rgba(245, 252, 255, 0) 0%, rgba(245, 252, 255, 0.12) 100%);
+    --color-big-icon-border: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.1) 100%);
+    --color-big-icon-shadow-1: 0px 0px 0px 2.5px #0000004D;
+    --color-big-icon-shadow-2: 0px 4px 6px -5px #FFFFFFA8;
+    --color-big-icon-shadow-3: 0px 7px 6px -5px #000000A8;
+    /* notification modal */
+    --notif-card-bg: linear-gradient(180deg, rgba(245, 252, 255, 0) 0%, rgba(245, 252, 255, 0.12) 100%);
+    --notif-card-border: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.10) 100%);
+    --notif-card-shadow-1: 0px 0px 0px 2.5px #0000004D;
+    --notif-card-shadow-2: 0px 4px 6px -5px #FFFFFFA8;
+    --notif-card-shadow-3: 0px 7px 6px -5px #000000A8;
+
+    --notif-title-color: var(--text-primary);
+    --notif-markall-color: #2D92C5;
+    --notif-tabs-bg: #161618;
+
+    --notif-tab-active-bg:
+        linear-gradient(0deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.09)),
+        linear-gradient(0deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.10) 330.26%);
+    --notif-tab-active-shadow-1: 0px 0px 0px 1px #FFFFFF26;
+    --notif-tab-active-shadow-2: 0px 4px 12px -5px #000000A8;
+
+    --notif-radius: 12px;
+    --notif-tab-radius: 10px;
+
+    /* blue dot for unread notifications */
+    --unread-notif: #2D92C5;
+    --notif-count-bg: #404654;
+    --notif-count-text: #CDD0D5;
+
+    /* performance page styles */
+    --text-secondary-performance: #6B7280;
+    --bg-growth-pill: #E5E5E51A;
+    --border-growth-pill: #FFFFFF1F;
+
+    --shadow-performance-card: 0px 1px 2px 0px #5258660F;
+    --border-performance-card: #E5E7EB1A;
+    --shadow-performance-card: 0px 1px 2px 0px #071D2E0F;
+    --background-gradient-goals-tab: linear-gradient(0deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.05)), linear-gradient(0deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.2) 330.26%);
+
+
+    /* IconButton Shadows */
+    --shadow-icon-button: 0px 0px 0px 1.5px #0000003D, 0px 4px 12px -5px #000000A8;
+    /* --shadow-icon-button: 0px 0px 0px 1.5px #0000003D, 0px 4px 12px -5px #000000A8; */
+    --bg-heatmap-details-card: #00000070;
+    --border-heatmap-details-card: #FFFFFF24;
+    --shadow-heatmap-details-card: 0px 1px 0.5px 0.5px #FFFFFF52 inset, 0px 1px 1px 0px #071D2E0A, 0px 4px 8px 0px #071D2E0F;
+
+    /* heatmap colors */
+    --text-heatmap-date: #D1D5DBB2;
+    --color-heatmap-low: #4D5662;
+    --color-heatmap-medium: #6D96AF;
+    --color-heatmap-high: #9FE0FF;
+    --color-heatmap-very-high: #85D8FF;
+
+    /* table styles */
+    --table-header-icon-button-bg: #F6F8FA14;
+    --table-header-icon-button-shadow: 0px 0px 0px 1.5px #0000003D, 0px 1px 1px 0px #00000066;
+
+    /* segmented button group styles */
+    --segmented-button-group-bg: #161618;
+
+    /* chat modal styles */
+    --chat-modal-bg: #28282A;
+    --chat-modal-shadow: 0px 0px 15.52px -9.97px #00000026 inset, 0px 28.79px 34.36px -15.52px #0000001A, 0px 1.11px 2.22px 0px #5258660F;
+}
+
+@layer base {
+    :root {
+        /* Notification Panel Colors - Light Mode */
+        --notif-panel: #ffffff;
+        --notif-border: rgba(0, 0, 0, 0.05);
+        --notif-title: #0A0D14;
+        --notif-mark-all: #2D92C5;
+
+        /* Notification Card - Light Mode */
+        --notif-card-bg: #303031;
+        --notif-card-border: rgba(255, 255, 255, 0.05);
+        --notif-time: #868C98;
+        --notif-unread-dot: #2D92C5;
+
+        /* Notification Message Preview - Light Mode */
+        --notif-message-bg: rgba(255, 255, 255, 0.06);
+        --notif-message-text: #CDD0D5;
+
+        /* Notification Action Buttons - Light Mode */
+        --notif-btn-primary-bg: #1787BF;
+        --notif-btn-primary-border: #09273D;
+        --notif-btn-secondary-border: rgba(255, 255, 255, 0.06);
+
+        /* File Card Colors - Light Mode */
+        --file-card-bg: #0D122205;
+        --file-card-shadow: 0px 0px 0px 1px #FFFFFF17, 0px 2px 2px 0px #071D2E0F;
+        --file-card-icon-bg: linear-gradient(180deg, rgba(245, 248, 255, 0) 0%, rgba(245, 248, 255, 0.2) 100%);
+        --file-card-icon-shadow: 0px 0px 0px 1px #FFFFFF17, 0px 2px 2px 0px #071D2E0F;
+        --file-card-progress-bg: #F6F8FA1A;
+        --file-card-progress-fill: linear-gradient(0deg, var(--blue-base, #375DFB), var(--blue-base, #375DFB)), linear-gradient(90deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 100%);
+        --file-card-text-primary: #FFFFFF;
+        --file-card-text-secondary: #9CA3AF;
+        --file-card-text-success: #10B981;
+        --file-card-dot: #9CA3AF;
+        --file-card-spinner-border: #375DFB;
+        --file-card-success-bg: #10B981;
+        --file-card-action-button: #9CA3AF;
+        --file-card-action-button-hover: #FFFFFF;
+    }
+
+    .dark {
+        /* Notification Panel Colors - Dark Mode */
+        --notif-panel: #28282A;
+        --notif-border: rgba(255, 255, 255, 0.05);
+        --notif-title: #ffffff;
+        --notif-mark-all: #2D92C5;
+
+        /* Notification Card - Dark Mode */
+        --notif-card-bg: #303031;
+        --notif-card-border: rgba(255, 255, 255, 0.05);
+        --notif-time: #868C98;
+        --notif-unread-dot: #2D92C5;
+
+        /* Notification Message Preview - Dark Mode */
+        --notif-message-bg: rgba(255, 255, 255, 0.06);
+        --notif-message-text: #CDD0D5;
+
+        /* Notification Action Buttons - Dark Mode */
+        --notif-btn-primary-bg: #1787BF;
+        --notif-btn-primary-border: #09273D;
+        --notif-btn-secondary-border: rgba(255, 255, 255, 0.06);
+
+        /* File Card Colors - Dark Mode */
+        --file-card-bg: #0D122205;
+        --file-card-shadow: 0px 0px 0px 1px #FFFFFF17, 0px 2px 2px 0px #071D2E0F;
+        --file-card-icon-bg: linear-gradient(180deg, rgba(245, 248, 255, 0) 0%, rgba(245, 248, 255, 0.2) 100%);
+        --file-card-icon-shadow: 0px 0px 0px 1px #FFFFFF17, 0px 2px 2px 0px #071D2E0F;
+        --file-card-progress-bg: #F6F8FA1A;
+        --file-card-progress-fill: linear-gradient(0deg, var(--blue-base, #375DFB), var(--blue-base, #375DFB)), linear-gradient(90deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 100%);
+        --file-card-text-primary: #FFFFFF;
+        --file-card-text-secondary: #9CA3AF;
+        --file-card-text-success: #10B981;
+        --file-card-dot: #9CA3AF;
+        --file-card-spinner-border: #375DFB;
+        --file-card-success-bg: #10B981;
+        --file-card-action-button: #9CA3AF;
+        --file-card-action-button-hover: #FFFFFF;
+
+        /* Modal Input - Dark Mode */
+        --background-modal-input: #0D122205;
+        --shadow-modal-input: 0px 0px 0px 1px #FFFFFF17, 0px 2px 2px 0px #071D2E0F;
+    }
+}
+
+/* Notification Panel Specific Styles */
+.notif-tabs {
+    background: var(--notif-tab-bg);
+    border-radius: 12px;
+}
+
+.notif-tab-active {
+    background: var(--notif-tab-active-bg);
+    color: var(--notif-tab-text);
+    font-weight: 500;
+}
+
+.notif-tabs button {
+    color: var(--notif-title);
+}
+
+/* Shadow utility classes */
+.shadow-notif-panel {
+    box-shadow:
+        0px 38.79px 34.36px -15.52px rgba(0, 0, 0, 0.6),
+        0px 1.11px 2.22px 0px rgba(82, 88, 102, 0.06),
+        inset 0px 0px 15.52px -9.97px rgba(0, 0, 0, 0.15);
+}
+
+@layer base {
+    body {
+        @apply bg-sidebar-bg text-sidebar-text border-sidebar-border;
+    }
+}
+
+@layer utilities {
+    .prose {
+        max-width: max-content !important;
+    }
+
+    /* Hide scrollbar for sidebar navigation */
+    .sidebar-scroll {
+        scrollbar-width: none;
+        /* Firefox */
+        -ms-overflow-style: none;
+        /* Internet Explorer 10+ */
+    }
+
+    .sidebar-scroll::-webkit-scrollbar {
+        display: none;
+        /* WebKit browsers */
+    }
+
+    /* Workspace card shadow */
+    .workspace-card-shadow {
+        box-shadow: 0px 1px 2px 0px rgba(82, 88, 102, 0.06),
+            0px 4px 12px -5px rgba(0, 0, 0, 0.66),
+            0px -3px 13px -12px rgba(0, 0, 0, 1) inset;
+    }
+
+    /* Selected navigation item background */
+    .nav-item-selected {
+        background: linear-gradient(0deg,
+                rgba(255, 255, 255, 0.09),
+                rgba(255, 255, 255, 0.09)),
+            linear-gradient(0deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.1) 330.26%);
+    }
+
+    /* Selected navigation item shadow - light mode */
+    .nav-item-selected-light {
+        box-shadow: 0px 0px 0px 1px rgba(7, 29, 46, 0.1),
+            0px 2px 2px 0px rgba(7, 29, 46, 0.06);
+    }
+
+    /* Selected navigation item shadow - dark mode */
+    .nav-item-selected-dark {
+        box-shadow: 0px 0px 0px 1px rgba(255, 255, 255, 0.15),
+            0px 4px 12px -5px rgba(0, 0, 0, 0.66);
+    }
+
+    /* Search Modal Scrollbar */
+    .search-modal-scroll::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .search-modal-scroll::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .search-modal-scroll::-webkit-scrollbar-thumb {
+        background-color: var(--search-modal-scrollbar);
+        border-radius: 3px;
+    }
+
+    .search-modal-scroll::-webkit-scrollbar-thumb:hover {
+        background-color: rgba(217, 217, 217, 0.15);
+    }
+
+    /* Firefox */
+    .search-modal-scroll {
+        scrollbar-width: thin;
+        scrollbar-color: var(--search-modal-scrollbar) transparent;
+    }
+
+    /* Search Result Item Icon Container with Gradient Border */
+    .search-item-icon-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        background: var(--search-item-icon-bg);
+        box-shadow:
+            0px 0px 0px 1px var(--search-item-icon-shadow-1),
+            0px 1px 1px 0px var(--search-item-icon-shadow-2);
+    }
+
+    .search-item-icon-container>* {
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Gradient border using pseudo-element */
+    .search-item-icon-container::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 8px;
+        padding: 0.5px;
+        background: linear-gradient(to bottom, var(--search-item-icon-border-from) 0%, var(--search-item-icon-border-to) 100%);
+        -webkit-mask:
+            linear-gradient(to bottom, #fff 0 0) content-box,
+            linear-gradient(to bottom, #fff 0 0);
+        -webkit-mask-composite: xor;
+        mask:
+            linear-gradient(to bottom, #fff 0 0) content-box,
+            linear-gradient(to bottom, #fff 0 0);
+        mask-composite: exclude;
+        pointer-events: none;
+    }
+
+    /* Status Badge Classes - Light Mode Specific Styles */
+    .status-badge-intransit {
+        background: var(--status-intransit-bg) !important;
+        border-color: var(--status-intransit-border) !important;
+        box-shadow: var(--status-intransit-shadow);
+    }
+
+    .status-badge-canceled {
+        background: var(--status-canceled-bg) !important;
+        border-color: var(--status-canceled-border) !important;
+        box-shadow: var(--status-canceled-shadow);
+    }
+
+    .status-badge-awaiting {
+        background: var(--status-awaiting-bg) !important;
+        border-color: var(--status-awaiting-border) !important;
+        box-shadow: var(--status-awaiting-shadow);
+    }
+
+    .status-badge-completed {
+        background: var(--status-completed-bg) !important;
+        border-color: var(--status-completed-border) !important;
+        box-shadow: var(--status-completed-shadow);
+    }
+
+    .status-badge-sold {
+        background: var(--status-sold-bg) !important;
+        border-color: var(--status-sold-border) !important;
+        box-shadow: var(--status-sold-shadow);
+    }
+
+    .status-badge-unlisted {
+        background: var(--status-unlisted-bg) !important;
+        border-color: var(--status-unlisted-border) !important;
+    }
+
+    .status-badge-listed {
+        background: var(--status-listed-bg) !important;
+        border-color: var(--status-listed-border) !important;
+    }
+
+    .status-badge-archived {
+        background: var(--status-archived-bg) !important;
+        border-color: var(--status-archived-border) !important;
+        box-shadow: var(--status-archived-shadow);
+    }
+
+    .status-badge-resolved {
+        background: var(--status-resolved-bg) !important;
+        border-color: var(--status-resolved-border) !important;
+        box-shadow: var(--status-resolved-shadow);
+    }
+
+    .status-badge-onetime {
+        background: var(--status-onetime-bg) !important;
+        border-color: var(--status-onetime-border) !important;
+    }
+
+    .status-badge-recurring {
+        background: var(--status-recurring-bg) !important;
+        border-color: var(--status-recurring-border) !important;
+    }
+
+    .status-badge-delivered {
+        background: var(--status-delivered-bg) !important;
+        border-color: var(--status-delivered-border) !important;
+        box-shadow: var(--status-delivered-shadow);
+    }
+
+    .status-badge-readyforshipping {
+        background: var(--status-readyforshipping-bg) !important;
+        border-color: var(--status-readyforshipping-border) !important;
+        box-shadow: var(--status-readyforshipping-shadow);
+    }
+
+    /* Dark Mode Overrides - Remove light mode styles */
+    .dark .status-badge-intransit,
+    .dark .status-badge-canceled,
+    .dark .status-badge-awaiting,
+    .dark .status-badge-completed,
+    .dark .status-badge-sold,
+    .dark .status-badge-unlisted,
+    .dark .status-badge-listed,
+    .dark .status-badge-archived,
+    .dark .status-badge-resolved,
+    .dark .status-badge-onetime,
+    .dark .status-badge-recurring,
+    .dark .status-badge-delivered,
+    .dark .status-badge-readyforshipping {
+        background: var(--status-badge-bg) !important;
+        border-color: var(--status-badge-border) !important;
+        box-shadow: none;
+    }
+
+    /* Pricing Card Utility Classes */
+    .pricing-card {
+        background: var(--pricing-card-bg);
+        border: var(--pricing-card-border);
+        border-image-source: var(--pricing-card-border-image);
+        box-shadow: var(--pricing-card-shadow-1), var(--pricing-card-shadow-2);
+        backdrop-filter: var(--pricing-card-backdrop-blur);
+    }
+
+    /* info card - dashboard styles */
+    .info-card-icon-box {
+        position: relative;
+        background: var(--color-big-icon-bg);
+        border-radius: 8px;
+        overflow: hidden;
+        /* ⬅️ crucial to clip the pseudo border inside rounded corners */
+        box-shadow:
+            var(--color-big-icon-shadow-1),
+            var(--color-big-icon-shadow-2),
+            var(--color-big-icon-shadow-3);
+    }
+
+    .info-card-icon-box::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        /* fills the box */
+        border-radius: inherit;
+        padding: 1px;
+        /* controls the border thickness */
+        background: var(--color-big-icon-border);
+
+        /* Masking to create gradient border */
+        -webkit-mask:
+            linear-gradient(#fff 0 0) content-box,
+            linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask:
+            linear-gradient(#fff 0 0) content-box,
+            linear-gradient(#fff 0 0);
+        mask-composite: exclude;
+
+        pointer-events: none;
+    }
+
+    /* gradient glass card with rounded gradient border (no overflow) */
+    .notif-card {
+        position: relative;
+        background: var(--notif-card-bg);
+        border-radius: var(--notif-radius);
+        overflow: hidden;
+        box-shadow:
+            var(--notif-card-shadow-1),
+            var(--notif-card-shadow-2),
+            var(--notif-card-shadow-3);
+    }
+
+    .notif-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 1px;
+        /* border thickness */
+        background: var(--notif-card-border);
+        /* mask to create border ring */
+        -webkit-mask:
+            linear-gradient(#fff 0 0) content-box,
+            linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask:
+            linear-gradient(#fff 0 0) content-box,
+            linear-gradient(#fff 0 0);
+        mask-composite: exclude;
+        pointer-events: none;
+    }
+
+    .notif-tabs {
+        background: var(--notif-tabs-bg);
+        border-radius: calc(var(--notif-tab-radius) + 4px);
+    }
+
+    .notif-tab-active {
+        background: var(--notif-tab-active-bg);
+        border-radius: var(--notif-tab-radius);
+        box-shadow:
+            var(--notif-tab-active-shadow-1),
+            var(--notif-tab-active-shadow-2);
+    }
+
+    .text-markall {
+        color: var(--notif-markall-color);
+    }
+
+    @media (min-width: 1440px) {
+        .pricing-card {
+            width: 268px;
+        }
+    }
+
+    .bg-border-gradient-free {
+        background: var(--border-gradient-free);
+    }
+
+    .bg-border-gradient-paid {
+        background: var(--border-gradient-paid);
+    }
+
+    /* Notification Tabs Container */
+    /* .notif-tabs-container {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px;
+        background: #161618;
+        border-radius: 12px;
+    } */
+
+    /* Active Tab Button */
+    .segmented-button-active {
+        background:
+            linear-gradient(0deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.09)),
+            linear-gradient(0deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.10) 330.26%);
+        box-shadow:
+            0px 0px 0px 1px rgba(255, 255, 255, 0.15),
+            0px 4px 12px -5px rgba(0, 0, 0, 0.66);
+    }
+
+    /* Notification Card Shadow */
+    .shadow-notif-card {
+        box-shadow: 0px 15px 20px -10px rgba(0, 0, 0, 0.27);
+    }
+
+    /* Notification Card Border (inset) */
+    .notif-card-border {
+        box-shadow: inset 0px 0px 0px 1px rgba(255, 255, 255, 0.05);
+    }
+
+    /* Notification Action Button - Primary */
+    .notif-btn-primary {
+        background:
+            linear-gradient(0deg, #1787BF, #1787BF),
+            radial-gradient(100% 100% at 50% 0%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 100%);
+        border: 1px solid #09273D;
+        box-shadow:
+            inset 0px 1px 0.5px 0.5px rgba(255, 255, 255, 0.44),
+            0px 2px 2px 0px rgba(7, 29, 46, 0.06);
+    }
+
+    /* Notification Action Button - Secondary */
+    .notif-btn-secondary {
+        background:
+            linear-gradient(0deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.05)),
+            linear-gradient(0deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.2) 330.26%);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        box-shadow: 0px 4px 12px -5px rgba(0, 0, 0, 0.66);
+    }
+
+    /* Custom scrollbar for notifications panel - matches application design */
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background-color: var(--sidebar-border);
+        border-radius: 3px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background-color: var(--notif-mark-all);
+    }
+
+    /* Firefox */
+    .custom-scrollbar {
+        scrollbar-width: thin;
+        scrollbar-color: var(--sidebar-border) transparent;
+    }
+
+    /* Chat List Scrollbar - Thin and Transparent */
+    .chat-list-scroll::-webkit-scrollbar {
+        width: 4px !important;
+        height: 4px !important;
+        -webkit-appearance: none;
+    }
+
+    .chat-list-scroll::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .chat-list-scroll::-webkit-scrollbar-thumb {
+        background-color: #ECEDF01A;
+        border-radius: 2px;
+    }
+
+    .chat-list-scroll::-webkit-scrollbar-thumb:hover {
+        background-color: #ECEDF02A;
+    }
+
+    /* Hide scrollbar buttons (up/down arrows) in WebKit browsers */
+    .chat-list-scroll::-webkit-scrollbar-button {
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+    }
+
+    .chat-list-scroll::-webkit-scrollbar-button:start:decrement,
+    .chat-list-scroll::-webkit-scrollbar-button:end:increment {
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+    }
+
+    /* Firefox - Use thin scrollbar without buttons */
+    .chat-list-scroll {
+        scrollbar-width: thin;
+        scrollbar-color: #ECEDF01A transparent;
+    }
+
+    /* Thin Scrollbar Utility - Tailwind CSS */
+    .scrollbar-thin::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+    }
+
+    .scrollbar-thin::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+        background-color: rgba(236, 237, 240, 0.1);
+        border-radius: 2px;
+    }
+
+    .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+        background-color: rgba(236, 237, 240, 0.2);
+    }
+
+    .scrollbar-thin::-webkit-scrollbar-button {
+        display: none;
+    }
+
+    .scrollbar-thin {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(236, 237, 240, 0.1) transparent;
+    }
+
+    /* File Card Styles */
+    .file-card {
+        background: var(--file-card-bg);
+        box-shadow: var(--file-card-shadow);
+    }
+
+    .file-card-icon-container {
+        background: var(--file-card-icon-bg);
+        box-shadow: var(--file-card-icon-shadow);
+    }
+
+    .file-card-progress-bar {
+        background: var(--file-card-progress-bg);
+    }
+
+    .file-card-progress-fill {
+        background: var(--file-card-progress-fill);
+        background-blend-mode: normal, normal;
+    }
+
+    .file-card-text-primary {
+        color: var(--file-card-text-primary);
+    }
+
+    .file-card-text-secondary {
+        color: var(--file-card-text-secondary);
+    }
+
+    .file-card-text-success {
+        color: var(--file-card-text-success);
+    }
+
+    .file-card-dot {
+        background: var(--file-card-dot);
+    }
+
+    .file-card-spinner {
+        border-color: var(--file-card-spinner-border);
+        border-top-color: transparent;
+    }
+
+    .file-card-success-icon {
+        background: var(--file-card-success-bg);
+    }
+
+    .file-card-action-button {
+        color: var(--file-card-action-button);
+    }
+
+    .file-card-action-button:hover {
+        color: var(--file-card-action-button-hover);
+    }
+
+    /* Text Color Classes */
+    .text-text-secondary {
+        color: var(--text-secondary) !important;
+    }
+
+}

@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.left-light {
+    position: relative;
+}
+
+.left-light::before {
+    content: "";
+    position: absolute;
+    top: -150px;
+    /* adjust depending on how far the glow should come */
+    left: -200px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle,
+            rgba(15, 82, 203, 0.55) 0%,
+            /* soft bluish glow */
+            rgba(6, 8, 29, 0) 70%);
+    filter: blur(120px);
+    /* creates the soft glowing effect */
+    z-index: 0;
+}
